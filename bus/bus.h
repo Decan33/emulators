@@ -23,15 +23,16 @@ typedef struct {
 
 // GBA Memory / CPU supports reading and writing Bytes, Words and Halfwords
 
-GBA_Byte* bus_read8(GBA_Bus* bus, GBA_Address addr, size_t len);
-GBA_Byte* bus_read16(GBA_Bus* bus, GBA_Address addr, size_t len);
-GBA_Byte* bus_read32(GBA_Bus* bus, GBA_Address addr, size_t len);
+GBA_Byte bus_read8(GBA_Bus* bus, GBA_Address addr);
+GBA_Byte bus_read16(GBA_Bus* bus, GBA_Address addr);
+GBA_Byte bus_read32(GBA_Bus* bus, GBA_Address addr);
 
-GBA_Byte* bus_write8(GBA_Bus* bus, GBA_Address addr, size_t len);
-GBA_Byte* bus_write16(GBA_Bus* bus, GBA_Address addr, size_t len);
-GBA_Byte* bus_write32(GBA_Bus* bus, GBA_Address addr, size_t len);
+void bus_write8(GBA_Bus* bus, GBA_Address addr, size_t len);
+void bus_write16(GBA_Bus* bus, GBA_Address addr, size_t len);
+void bus_write32(GBA_Bus* bus, GBA_Address addr, size_t len);
 
 bool bus_load_rom(const char* path);		//TODO: Implement loading ROM feature
 
+GBA_Byte* map_region(GBA_Bus* bus, GBA_Address addr, size_t *len);
 
 
